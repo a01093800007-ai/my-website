@@ -443,3 +443,7 @@ a.contact-item:hover { border-color: var(--green); }
 .footer p { color: inherit; margin-bottom: 6px; }
 .footer-name { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; color: #fff !important; }
 .footer .copy { font-size: 0.85rem; opacity: .8; margin-top: 14px; }
+
+/* 주소를 아직 받지 못한 SNS·플레이스 버튼은 숨김 (href="#"인 것) */
+a[data-link][href="#"] { display: none; }
+.footer-links a:not([href="#"]) ~ a:not([href="#"])::before { content: "·"; margin: 0 8px; color: #fbe9ee; display: inline-block; }
