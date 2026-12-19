@@ -3,81 +3,183 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="곤충사육, 곤충체험, 교육강의, 식품제조판매 — 곤충을 기르고, 보여 주고, 가르치고, 식품으로 만듭니다.">
-  <title>My Website</title>
+  <meta name="description" content="곤충을 직접 기르는 농장에서 곤충사육과 곤충체험을 운영합니다.">
+  <title>곤충농장 | 곤충사육 · 곤충체험</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav">
-      <a href="#" class="logo">My Website</a>
-      <nav>
-        <a href="#business">사업 분야</a>
-        <a href="#contact">문의</a>
-      </nav>
-    </div>
+
+  <!-- 상단 초록 메뉴 바 -->
+  <header class="topbar">
+    <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#" class="topbar-logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="23" rx="10" ry="12" fill="#f3e3b5"/><circle cx="20" cy="10" r="6" fill="#f3e3b5"/><path d="M17 5 L12 0 M23 5 L28 0" stroke="#f3e3b5" stroke-width="2" stroke-linecap="round"/><path d="M20 12 V35" stroke="#0b6b45" stroke-width="1.6"/></svg>
+      <span>곤충농장</span>
+    </a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="#farming">곤충사육</a>
+      <a href="#experience">곤충체험</a>
+      <a href="#group">단체체험</a>
+      <a href="#more">교육 · 식품</a>
+      <a href="#info">운영 안내</a>
+      <a href="#contact">문의</a>
+    </nav>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">곤충 전문 농장</p>
-        <h1>곤충을 기르고, 보여 주고,<br>가르치고, 식품으로 만듭니다</h1>
-        <p class="lead">곤충사육부터 체험, 교육강의, 식품제조판매까지 네 가지 분야를 함께 운영합니다.</p>
-        <a href="#business" class="button">사업 분야 보기</a>
+  <!-- 나무 간판 첫 화면 -->
+  <section class="hero">
+    <div class="hero-sign">
+      <svg class="hero-bug" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="32" cy="38" rx="15" ry="18" fill="#a9123f"/>
+        <circle cx="32" cy="17" r="9" fill="#a9123f"/>
+        <path d="M32 21 V55" stroke="#5c0a22" stroke-width="2"/>
+        <circle cx="25" cy="33" r="3" fill="#5c0a22"/><circle cx="39" cy="33" r="3" fill="#5c0a22"/>
+        <circle cx="26" cy="45" r="2.5" fill="#5c0a22"/><circle cx="38" cy="45" r="2.5" fill="#5c0a22"/>
+        <path d="M28 10 L22 2 M36 10 L42 2" stroke="#0b6b45" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M18 30 L8 26 M18 40 L7 42 M46 30 L56 26 M46 40 L57 42" stroke="#0b6b45" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <p class="hero-sign-title">곤충농장</p>
+      <p class="hero-sign-sub">곤충사육 · 곤충체험</p>
+    </div>
+  </section>
+
+  <main class="page">
+
+    <!-- 환영 인사 -->
+    <section class="intro center">
+      <h1 class="title-red">곤충농장에 오신 것을 환영합니다</h1>
+      <h3 class="caps">곤충을 직접 기르는 농장</h3>
+      <h3 class="caps">곤충사육 | 곤충체험</h3>
+      <p>곤충을 직접 기르는 농장에서 사육 현장을 보고, 곤충을 만지며 배우는 체험을 운영합니다.</p>
+      <p>가족 단위 방문부터 학교·기관 단체체험까지 문의해 주세요.</p>
+      <a href="#contact" class="btn">체험 문의하기</a>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 운영 안내 -->
+    <section id="info" class="info center">
+      <h2 class="title-green">운영 안내</h2>
+      <h2 class="title-green small">체험은 예약제로 운영합니다</h2>
+      <p class="strong">운영 요일과 시간을 이곳에 적어 주세요.</p>
+      <p>방문 전 미리 연락해 주시면 인원과 일정에 맞춰 준비해 드립니다.</p>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 곤충사육 -->
+    <section id="farming" class="block">
+      <h2 class="title-red center">곤충사육</h2>
+      <blockquote class="note">
+        <strong>직접 기릅니다:</strong> 농장에서 곤충을 직접 사육합니다. 사육한 곤충은 체험과 교육, 식품 원료로 이어집니다.
+      </blockquote>
+
+      <figure class="photo photo-farm">
+        <span class="photo-label">사육장 사진 자리</span>
+      </figure>
+      <h2 class="title-green">사육 현장</h2>
+      <p>곤충이 자라는 사육장의 모습과 사육 과정을 이곳에 소개합니다. 어떤 곤충을, 어떤 환경에서 기르는지 적어 주세요.</p>
+
+      <figure class="photo photo-life">
+        <span class="photo-label">곤충 성장 과정 사진 자리</span>
+      </figure>
+      <h2 class="title-green">곤충의 한살이</h2>
+      <p>알에서 애벌레, 번데기, 어른벌레로 자라는 과정을 사진과 함께 보여 주면 좋습니다.</p>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 곤충체험 -->
+    <section id="experience" class="block">
+      <h2 class="title-green center">곤충체험</h2>
+      <h3 class="center sub-strong">예약 후 방문해 주세요</h3>
+      <p>사육 현장에서 곤충을 직접 보고 만지며 배우는 체험 프로그램을 운영합니다. 체험 프로그램의 내용과 소요 시간을 이곳에 적어 주세요.</p>
+
+      <figure class="photo photo-touch">
+        <span class="photo-label">체험 사진 자리</span>
+      </figure>
+
+      <div class="program-grid">
+        <article class="program">
+          <h3>관찰 체험</h3>
+          <p>사육 중인 곤충을 가까이서 관찰합니다.</p>
+        </article>
+        <article class="program">
+          <h3>만지기 체험</h3>
+          <p>곤충을 직접 손으로 만져 봅니다.</p>
+        </article>
+        <article class="program">
+          <h3>만들기 체험</h3>
+          <p>곤충과 관련된 만들기 활동을 합니다.</p>
+        </article>
+      </div>
+      <p class="hint">위 세 가지는 예시입니다. 실제 운영하는 프로그램으로 바꿔 주세요.</p>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 단체체험 -->
+    <section id="group" class="block">
+      <h2 class="title-red center">학교 · 기관 단체체험</h2>
+      <p>어린이집, 유치원, 학교, 기관 단체의 체험 방문을 받습니다. 인원과 원하는 날짜를 알려 주시면 일정을 안내해 드립니다.</p>
+      <figure class="photo photo-group">
+        <span class="photo-label">단체체험 사진 자리</span>
+      </figure>
+      <div class="center"><a href="#contact" class="btn">단체체험 문의하기</a></div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 교육·식품 -->
+    <section id="more" class="block">
+      <h2 class="title-green center">이 밖에 하는 일</h2>
+      <div class="more-grid">
+        <article class="more-card">
+          <h3>교육강의</h3>
+          <p>곤충사육과 관련한 교육과 강의를 진행합니다.</p>
+        </article>
+        <article class="more-card">
+          <h3>식품제조판매</h3>
+          <p>사육한 곤충을 원료로 식품을 제조하고 판매합니다.</p>
+        </article>
       </div>
     </section>
 
-    <section id="business" class="section alt">
-      <div class="container">
-        <h2>사업 분야</h2>
-        <p>네 분야는 서로 이어져 있습니다. 직접 사육한 곤충이 체험과 교육의 현장이 되고, 식품의 원료가 됩니다.</p>
+    <hr class="rule">
 
-        <div class="biz-grid">
-          <article class="biz" id="farming">
-            <span class="biz-no">01</span>
-            <h3>곤충사육</h3>
-            <p>농장에서 곤충을 직접 사육합니다. 사육한 곤충은 체험·교육과 식품 원료로 쓰입니다.</p>
-          </article>
-
-          <article class="biz" id="experience">
-            <span class="biz-no">02</span>
-            <h3>곤충체험</h3>
-            <p>사육 현장에서 곤충을 직접 보고 만지며 배우는 체험 프로그램을 운영합니다.</p>
-          </article>
-
-          <article class="biz" id="education">
-            <span class="biz-no">03</span>
-            <h3>교육강의</h3>
-            <p>곤충사육과 관련한 교육과 강의를 진행합니다.</p>
-          </article>
-
-          <article class="biz" id="food">
-            <span class="biz-no">04</span>
-            <h3>식품제조판매</h3>
-            <p>사육한 곤충을 원료로 식품을 제조하고 판매합니다.</p>
-          </article>
-        </div>
-      </div>
+    <!-- 문의 -->
+    <section id="contact" class="contact center">
+      <h2 class="title-red">문의</h2>
+      <p>체험 예약, 단체체험, 강의 의뢰, 제품 구매 문의는 아래 연락처로 부탁드립니다.</p>
+      <p class="placeholder">전화번호 · 이메일 · 주소를 이곳에 적어 주세요.</p>
     </section>
 
-    <section id="contact" class="section">
-      <div class="container">
-        <h2>문의</h2>
-        <p>체험 예약, 강의 의뢰, 제품 구매 문의는 아래 연락처로 부탁드립니다.</p>
-        <p class="contact-placeholder">연락처를 이곳에 적어 주세요 (전화번호, 이메일, 주소 등).</p>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> My Website</p>
-    </div>
+  <!-- 하단 빨간 띠 -->
+  <footer class="footer">
+    <p class="footer-name">곤충농장</p>
+    <p>곤충사육 · 곤충체험 · 교육강의 · 식품제조판매</p>
+    <p class="copy">&copy; <span id="year"></span> 곤충농장</p>
   </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.querySelector('.menu');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', false);
+    }));
   </script>
 </body>
 </html>
