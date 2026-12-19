@@ -3,8 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="곤충을 직접 기르는 농장에서 곤충사육과 곤충체험을 운영합니다.">
-  <title>곤충농장 | 곤충사육 · 곤충체험</title>
+  <title>곤충농장 | 곤충사육 · 곤충체험 · 단체체험</title>
+  <!-- 검색·공유용 정보 -->
+  <meta name="description" content="곤충을 직접 기르는 농장에서 곤충사육 현장 견학과 곤충체험, 학교·기관 단체체험, 교육강의, 곤충 식품 판매를 운영합니다.">
+  <meta name="keywords" content="곤충체험, 곤충농장, 곤충사육, 단체체험, 체험학습, 곤충교육, 곤충식품">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="곤충농장 | 곤충사육 · 곤충체험">
+  <meta property="og:description" content="곤충을 직접 기르는 농장에서 사육 현장을 보고, 곤충을 만지며 배우는 체험을 운영합니다.">
+  <meta property="og:url" content="https://a01093800007-ai.github.io/my-website/">
+  <meta property="og:locale" content="ko_KR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -22,16 +29,18 @@
       <span>곤충농장</span>
     </a>
     <nav class="menu" aria-label="주 메뉴">
+      <a href="#story">농장 이야기</a>
       <a href="#farming">곤충사육</a>
       <a href="#experience">곤충체험</a>
       <a href="#group">단체체험</a>
-      <a href="#more">교육 · 식품</a>
-      <a href="#info">운영 안내</a>
-      <a href="#contact">문의</a>
+      <a href="#shop">제품 구매</a>
+      <a href="#news">농장 소식</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#contact">문의 · 오시는 길</a>
     </nav>
   </header>
 
-  <!-- 나무 간판 첫 화면 -->
+  <!-- 나무 간판 첫 화면 + 핵심 행동 버튼 -->
   <section class="hero">
     <div class="hero-sign">
       <svg class="hero-bug" viewBox="0 0 64 64" aria-hidden="true">
@@ -46,6 +55,10 @@
       <p class="hero-sign-title">곤충농장</p>
       <p class="hero-sign-sub">곤충사육 · 곤충체험</p>
     </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-solid">체험 예약 문의</a>
+      <a href="#shop" class="btn btn-light">제품 구매</a>
+    </div>
   </section>
 
   <main class="page">
@@ -56,8 +69,47 @@
       <h3 class="caps">곤충을 직접 기르는 농장</h3>
       <h3 class="caps">곤충사육 | 곤충체험</h3>
       <p>곤충을 직접 기르는 농장에서 사육 현장을 보고, 곤충을 만지며 배우는 체험을 운영합니다.</p>
-      <p>가족 단위 방문부터 학교·기관 단체체험까지 문의해 주세요.</p>
-      <a href="#contact" class="btn">체험 문의하기</a>
+    </section>
+
+    <!-- 방문 목적별 안내 -->
+    <section class="audience">
+      <h2 class="title-green center">어떤 일로 찾아오셨나요?</h2>
+      <div class="audience-grid">
+        <a class="audience-card" href="#experience">
+          <span class="audience-icon" aria-hidden="true">👨‍👩‍👧</span>
+          <strong>가족 방문</strong>
+          <span>곤충체험 알아보기 →</span>
+        </a>
+        <a class="audience-card" href="#group">
+          <span class="audience-icon" aria-hidden="true">🏫</span>
+          <strong>학교 · 기관</strong>
+          <span>단체체험 알아보기 →</span>
+        </a>
+        <a class="audience-card" href="#education">
+          <span class="audience-icon" aria-hidden="true">📚</span>
+          <strong>교육 · 강의</strong>
+          <span>교육강의 알아보기 →</span>
+        </a>
+        <a class="audience-card" href="#shop">
+          <span class="audience-icon" aria-hidden="true">🛒</span>
+          <strong>제품 구매</strong>
+          <span>스마트스토어 바로가기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 농장 이야기 -->
+    <section id="story" class="block">
+      <h2 class="title-red center">농장 이야기</h2>
+      <blockquote class="note">
+        <strong>우리가 하는 일:</strong> 곤충을 직접 기르고, 그 현장을 체험과 교육의 장으로 열고, 사육한 곤충으로 식품을 만듭니다.
+      </blockquote>
+      <figure class="photo photo-story">
+        <span class="photo-label">농장 전경 또는 대표 사진 자리</span>
+      </figure>
+      <p class="placeholder">농장을 시작한 계기, 농장이 지키는 원칙과 가치를 이곳에 적어 주세요.</p>
     </section>
 
     <hr class="rule">
@@ -72,7 +124,7 @@
 
     <hr class="rule">
 
-    <!-- 곤충사육 -->
+    <!-- 곤충사육 + 사육 방식 공개 -->
     <section id="farming" class="block">
       <h2 class="title-red center">곤충사육</h2>
       <blockquote class="note">
@@ -83,7 +135,23 @@
         <span class="photo-label">사육장 사진 자리</span>
       </figure>
       <h2 class="title-green">사육 현장</h2>
-      <p>곤충이 자라는 사육장의 모습과 사육 과정을 이곳에 소개합니다. 어떤 곤충을, 어떤 환경에서 기르는지 적어 주세요.</p>
+      <p>곤충이 자라는 사육장의 모습과 사육 과정을 소개합니다.</p>
+
+      <h2 class="title-green">이렇게 기릅니다</h2>
+      <div class="practice-grid">
+        <article class="practice">
+          <h3>먹이</h3>
+          <p class="fill">무엇을 먹여 기르는지 적어 주세요.</p>
+        </article>
+        <article class="practice">
+          <h3>사육 환경</h3>
+          <p class="fill">온도·습도 등 사육 환경 관리 방법을 적어 주세요.</p>
+        </article>
+        <article class="practice">
+          <h3>위생 관리</h3>
+          <p class="fill">사육장 청결과 위생을 어떻게 관리하는지 적어 주세요.</p>
+        </article>
+      </div>
 
       <figure class="photo photo-life">
         <span class="photo-label">곤충 성장 과정 사진 자리</span>
@@ -94,11 +162,11 @@
 
     <hr class="rule">
 
-    <!-- 곤충체험 -->
+    <!-- 곤충체험 + 진행 순서 -->
     <section id="experience" class="block">
       <h2 class="title-green center">곤충체험</h2>
       <h3 class="center sub-strong">예약 후 방문해 주세요</h3>
-      <p>사육 현장에서 곤충을 직접 보고 만지며 배우는 체험 프로그램을 운영합니다. 체험 프로그램의 내용과 소요 시간을 이곳에 적어 주세요.</p>
+      <p>사육 현장에서 곤충을 직접 보고 만지며 배우는 체험 프로그램을 운영합니다.</p>
 
       <figure class="photo photo-touch">
         <span class="photo-label">체험 사진 자리</span>
@@ -119,6 +187,14 @@
         </article>
       </div>
       <p class="hint">위 세 가지는 예시입니다. 실제 운영하는 프로그램으로 바꿔 주세요.</p>
+
+      <h2 class="title-green center">체험은 이렇게 진행됩니다</h2>
+      <ol class="steps">
+        <li><span class="step-no">1</span><strong>문의</strong><span>원하는 날짜와 인원을 알려 주세요.</span></li>
+        <li><span class="step-no">2</span><strong>일정 확정</strong><span>가능한 일정과 프로그램을 안내해 드립니다.</span></li>
+        <li><span class="step-no">3</span><strong>방문 · 체험</strong><span>약속한 날 농장에서 체험합니다.</span></li>
+      </ol>
+      <div class="center"><a href="#contact" class="btn">체험 예약 문의</a></div>
     </section>
 
     <hr class="rule">
@@ -130,33 +206,95 @@
       <figure class="photo photo-group">
         <span class="photo-label">단체체험 사진 자리</span>
       </figure>
-      <div class="center"><a href="#contact" class="btn">단체체험 문의하기</a></div>
+      <div class="center"><a href="#contact" class="btn">단체체험 문의</a></div>
     </section>
 
     <hr class="rule">
 
-    <!-- 교육·식품 -->
-    <section id="more" class="block">
-      <h2 class="title-green center">이 밖에 하는 일</h2>
-      <div class="more-grid">
-        <article class="more-card">
-          <h3>교육강의</h3>
-          <p>곤충사육과 관련한 교육과 강의를 진행합니다.</p>
-        </article>
-        <article class="more-card">
-          <h3>식품제조판매</h3>
-          <p>사육한 곤충을 원료로 식품을 제조하고 판매합니다.</p>
-        </article>
+    <!-- 교육강의 -->
+    <section id="education" class="block">
+      <h2 class="title-green center">교육강의</h2>
+      <p>곤충사육과 관련한 교육과 강의를 진행합니다. 강의 주제와 대상, 진행 방식을 이곳에 적어 주세요.</p>
+      <div class="center"><a href="#contact" class="btn">강의 의뢰</a></div>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 제품 구매: 온라인 + 현장 -->
+    <section id="shop" class="block">
+      <h2 class="title-red center">제품 구매</h2>
+      <p class="center">사육한 곤충을 원료로 식품을 제조하고 판매합니다.</p>
+      <figure class="photo photo-product">
+        <span class="photo-label">제품 사진 자리</span>
+      </figure>
+      <div class="buy-grid">
+        <a class="buy-card" href="#" data-link="smartstore">
+          <strong>온라인 구매</strong>
+          <span>네이버 스마트스토어</span>
+          <em>바로가기 →</em>
+        </a>
+        <a class="buy-card" href="#" data-link="smartplace">
+          <strong>방문 · 예약</strong>
+          <span>네이버 스마트플레이스</span>
+          <em>바로가기 →</em>
+        </a>
       </div>
+      <p class="hint">스마트스토어·스마트플레이스 주소를 받으면 버튼에 연결합니다.</p>
     </section>
 
     <hr class="rule">
 
-    <!-- 문의 -->
+    <!-- 농장 소식 -->
+    <section id="news" class="block">
+      <h2 class="title-green center">농장 소식</h2>
+      <p class="center">사육장의 하루, 체험 현장, 새 제품 소식을 SNS에서 전합니다.</p>
+      <div class="news-grid">
+        <div class="news-item photo-news1"><span class="photo-label">소식 사진</span></div>
+        <div class="news-item photo-news2"><span class="photo-label">소식 사진</span></div>
+        <div class="news-item photo-news3"><span class="photo-label">소식 사진</span></div>
+      </div>
+      <div class="sns-row">
+        <a class="sns sns-insta" href="#" data-link="instagram">인스타그램</a>
+        <a class="sns sns-fb" href="#" data-link="facebook">페이스북</a>
+      </div>
+      <p class="hint">인스타그램·페이스북 주소를 받으면 버튼에 연결합니다.</p>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 자주 묻는 질문 -->
+    <section id="faq" class="block">
+      <h2 class="title-red center">자주 묻는 질문</h2>
+      <details class="faq">
+        <summary>체험은 어떻게 예약하나요?</summary>
+        <p>아래 문의 연락처로 원하는 날짜와 인원을 알려 주세요. 가능한 일정을 안내해 드립니다.</p>
+      </details>
+      <details class="faq">
+        <summary>단체로 방문할 수 있나요?</summary>
+        <p>어린이집, 유치원, 학교, 기관 단체의 방문을 받습니다. 인원과 날짜를 먼저 알려 주세요.</p>
+      </details>
+      <details class="faq">
+        <summary>체험 시간과 비용은 어떻게 되나요?</summary>
+        <p class="fill">체험 소요 시간과 비용을 이곳에 적어 주세요.</p>
+      </details>
+      <details class="faq">
+        <summary>제품은 어디서 살 수 있나요?</summary>
+        <p>네이버 스마트스토어에서 온라인으로 구매하실 수 있습니다. 위 <a href="#shop">제품 구매</a>를 확인해 주세요.</p>
+      </details>
+    </section>
+
+    <hr class="rule">
+
+    <!-- 문의 · 오시는 길 -->
     <section id="contact" class="contact center">
-      <h2 class="title-red">문의</h2>
+      <h2 class="title-red">문의 · 오시는 길</h2>
       <p>체험 예약, 단체체험, 강의 의뢰, 제품 구매 문의는 아래 연락처로 부탁드립니다.</p>
-      <p class="placeholder">전화번호 · 이메일 · 주소를 이곳에 적어 주세요.</p>
+      <div class="contact-grid">
+        <div class="contact-item"><strong>전화</strong><span class="fill">전화번호를 적어 주세요</span></div>
+        <div class="contact-item"><strong>이메일</strong><span class="fill">이메일을 적어 주세요</span></div>
+        <div class="contact-item"><strong>주소</strong><span class="fill">농장 주소를 적어 주세요</span></div>
+      </div>
+      <div class="map-box"><span class="photo-label">지도 자리 (주소를 받으면 네이버 지도를 연결합니다)</span></div>
     </section>
 
   </main>
@@ -165,8 +303,20 @@
   <footer class="footer">
     <p class="footer-name">곤충농장</p>
     <p>곤충사육 · 곤충체험 · 교육강의 · 식품제조판매</p>
+    <p class="footer-links">
+      <a href="#" data-link="instagram">인스타그램</a> ·
+      <a href="#" data-link="facebook">페이스북</a> ·
+      <a href="#" data-link="smartstore">스마트스토어</a> ·
+      <a href="#" data-link="smartplace">스마트플레이스</a>
+    </p>
     <p class="copy">&copy; <span id="year"></span> 곤충농장</p>
   </footer>
+
+  <!-- 휴대폰 하단 고정 버튼 -->
+  <div class="mobile-cta">
+    <a href="#contact">📞 체험 예약 문의</a>
+    <a href="#shop">🛒 제품 구매</a>
+  </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();

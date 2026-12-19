@@ -188,6 +188,147 @@ p { color: var(--ink); margin-bottom: 16px; }
   color: var(--muted);
 }
 
+/* ───── 첫 화면 버튼 ───── */
+.hero { flex-direction: column; gap: 28px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.btn-solid { background: var(--red); border-color: var(--red); color: #fff; margin-top: 0; }
+.btn-solid:hover { background: var(--red-dark); border-color: var(--red-dark); }
+.btn-light { background: rgba(255,255,255,.92); border-color: #fff; color: var(--green); margin-top: 0; }
+.btn-light:hover { background: #fff; color: var(--green-dark); }
+
+/* ───── 방문 목적별 안내 ───── */
+.audience { padding-top: 10px; }
+.audience-grid {
+  display: grid; gap: 12px; margin-top: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.audience-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 20px 12px; background: #fbf8f0; border: 1px solid var(--line);
+  text-decoration: none; color: var(--ink); text-align: center;
+  transition: border-color .2s, transform .2s;
+}
+.audience-card:hover { border-color: var(--green); transform: translateY(-2px); }
+.audience-icon { font-size: 1.8rem; }
+.audience-card strong { font-family: var(--serif); font-size: 1.15rem; color: var(--green); }
+.audience-card span:last-child { font-size: 0.85rem; color: var(--muted); }
+
+/* ───── 사육 방식 ───── */
+.practice-grid {
+  display: grid; gap: 14px; margin: 8px 0 28px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.practice { border-left: 4px solid var(--green); background: #fbf8f0; padding: 16px 18px; }
+.practice h3 { font-family: var(--serif); color: var(--green); font-size: 1.15rem; margin-bottom: 4px; }
+.practice p { margin: 0; font-size: 0.95rem; }
+.fill { color: var(--muted) !important; font-style: italic; }
+
+/* ───── 체험 진행 순서 ───── */
+.steps {
+  list-style: none; display: grid; gap: 14px; margin: 16px 0 10px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.steps li {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 20px 14px; background: #fbf8f0; border: 1px solid var(--line);
+}
+.step-no {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--green); color: #fff; font-weight: 700; margin-bottom: 8px;
+}
+.steps strong { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 4px; }
+.steps span:last-child { font-size: 0.92rem; color: var(--muted); }
+
+/* ───── 제품 구매 ───── */
+.photo-story   { background: linear-gradient(135deg, #8aa56f, #4c6b44); }
+.photo-product { background: linear-gradient(135deg, #d6b27a, #9a7443); }
+.buy-grid {
+  display: grid; gap: 14px; margin-bottom: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.buy-card {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 22px; text-decoration: none; color: #fff; background: var(--green);
+  transition: background .2s;
+}
+.buy-card:nth-child(2) { background: var(--red); }
+.buy-card:hover { filter: brightness(1.1); }
+.buy-card strong { font-family: var(--serif); font-size: 1.3rem; }
+.buy-card span { font-size: 0.92rem; opacity: .9; }
+.buy-card em { font-style: normal; font-weight: 700; margin-top: 6px; }
+
+/* ───── 농장 소식 ───── */
+.news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 18px; }
+.news-item { aspect-ratio: 1; display: flex; align-items: flex-end; }
+.news-item .photo-label { margin: 8px; font-size: 0.75rem; }
+.photo-news1 { background: linear-gradient(135deg, #a3b98a, #5d7b4f); }
+.photo-news2 { background: linear-gradient(135deg, #d1ad74, #94703f); }
+.photo-news3 { background: linear-gradient(135deg, #c98c86, #8d3a45); }
+.sns-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.sns {
+  padding: 10px 26px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 700;
+}
+.sns-insta { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+.sns-fb { background: #1877f2; }
+
+/* ───── 자주 묻는 질문 ───── */
+.faq { border-bottom: 1px solid var(--line); padding: 14px 4px; }
+.faq summary {
+  cursor: pointer; font-weight: 700; list-style: none; position: relative; padding-right: 28px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: 4px; top: -2px; font-size: 1.4rem; color: var(--green);
+}
+.faq[open] summary::after { content: "−"; }
+.faq p { margin: 10px 0 0; }
+.faq a { color: var(--green); }
+
+/* ───── 문의 · 오시는 길 ───── */
+.contact-grid {
+  display: grid; gap: 12px; margin: 18px 0;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+.contact-item {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px; background: #fbf8f0; border: 1px solid var(--line);
+}
+.contact-item strong { color: var(--green); }
+.map-box {
+  aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(45deg, #e4ddc9 0 12px, #ece6d5 12px 24px);
+  border: 1px solid var(--line);
+}
+
+/* ───── 하단 링크 ───── */
+.footer-links a { color: #fff; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+
+/* 카드 줄 맞춤: 4개는 2×2 또는 한 줄, 3개는 한 줄 또는 세로 */
+.audience-grid { grid-template-columns: repeat(2, 1fr); }
+.steps { grid-template-columns: 1fr; }
+@media (min-width: 700px) {
+  .audience-grid { grid-template-columns: repeat(4, 1fr); }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ───── 휴대폰 하단 고정 버튼 ───── */
+.mobile-cta { display: none; }
+@media (max-width: 720px) {
+  body { padding-bottom: 60px; }
+  .mobile-cta {
+    display: grid; grid-template-columns: 1fr 1fr;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    box-shadow: 0 -2px 10px rgba(0,0,0,.15);
+  }
+  .mobile-cta a {
+    padding: 16px 0; text-align: center; font-weight: 700; color: #fff; text-decoration: none;
+    background: var(--red);
+  }
+  .mobile-cta a:last-child { background: var(--green); }
+}
+
 /* ───── 하단 빨간 띠 ───── */
 .footer {
   background: var(--red); color: #fbe9ee;
