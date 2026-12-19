@@ -447,3 +447,11 @@ a.contact-item:hover { border-color: var(--green); }
 /* 주소를 아직 받지 못한 SNS·플레이스 버튼은 숨김 (href="#"인 것) */
 a[data-link][href="#"] { display: none; }
 .footer-links a:not([href="#"]) ~ a:not([href="#"])::before { content: "·"; margin: 0 8px; color: #fbe9ee; display: inline-block; }
+
+/* ───── 첫 화면: 농장 전경 사진만 ───── */
+.hero-photo { margin: 0; line-height: 0; background: #2d4630; }
+.hero-photo img {
+  display: block; width: 100%;
+  height: clamp(240px, 62vw, 640px);
+  object-fit: cover; object-position: center 45%;
+}
