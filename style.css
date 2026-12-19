@@ -466,3 +466,6 @@ a[data-link][href="#"] { display: none; }
 .place-card strong { font-family: var(--serif); font-size: 1.25rem; }
 .place-card span { font-size: 0.9rem; opacity: .95; }
 .place-card em { font-style: normal; font-weight: 700; margin-top: 4px; }
+
+/* 사슴벌레 사진: 큰턱까지 보이도록 아래쪽 기준으로 자르기 */
+.program img[src*="exp-touch"] { object-position: center 70%; }
