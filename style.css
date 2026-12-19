@@ -453,7 +453,7 @@ a[data-link][href="#"] { display: none; }
 .hero-photo img {
   display: block; width: 100%;
   height: clamp(240px, 62vw, 640px);
-  object-fit: cover; object-position: center 60%;
+  object-fit: cover; object-position: 12% 60%;
 }
 
 /* 스마트플레이스 바로가기 카드 */
