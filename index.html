@@ -7,6 +7,7 @@
   <!-- 검색·공유용 정보 -->
   <meta name="description" content="경북 청도군 각북면의 교육체험농장 청도곤충나라. 흰점박이꽃무지(굼벵이) 사육, 곤충체험, 학교·기관 단체체험, 귀농·창업 교육, 굼벵이 환 제조판매.">
   <meta name="keywords" content="청도곤충나라, 청도 곤충체험, 곤충농장, 교육농장, 흰점박이꽃무지, 굼벵이, 곤충표본 만들기, 진로체험, 곤충사육 교육">
+  <meta name="theme-color" content="#fafaf8">
   <meta property="og:type" content="website">
   <meta property="og:title" content="청도곤충나라 | 교육체험농장">
   <meta property="og:description" content="경북 청도 각북면에서 2016년부터 곤충을 기르고, 보여 주고, 가르칩니다.">
@@ -16,8 +17,17 @@
   <link rel="icon" href="images/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script>
+    // 저장된 화면 모드(밝게/어둡게)를 먼저 적용해 깜빡임을 막습니다.
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -51,404 +61,391 @@
 </head>
 <body>
 
-  <!-- 상단 초록 메뉴 바 -->
-  <header class="topbar">
-    <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <a href="#" class="topbar-logo">
-      <span class="logo-badge"><img src="images/logo.png" alt=""></span>
-      <span>청도곤충나라</span>
-    </a>
-    <nav class="menu" aria-label="주 메뉴">
-      <a href="#story">대표 인사말</a>
-      <a href="#profile">농장주 · 연혁</a>
-      <a href="#farming">곤충사육</a>
-      <a href="#experience">곤충체험</a>
-      <a href="#group">단체체험</a>
-      <a href="#education">교육강의</a>
-      <a href="#shop">제품</a>
-      <a href="#contact">오시는 길</a>
-    </nav>
+  <!-- 상단 바 -->
+  <header class="header">
+    <div class="header-in">
+      <a href="#top" class="brand" aria-label="청도곤충나라 처음으로">
+        <img src="images/logo.png" alt="">
+        <span class="brand-text"><small>CHEONGDO INSECT VILLAGE</small>청도곤충나라</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="주 메뉴">
+        <a href="#about">소개</a>
+        <a href="#farming">곤충사육</a>
+        <a href="#experience">곤충체험</a>
+        <a href="#education">교육강의</a>
+        <a href="#shop">제품</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#contact">오시는 길</a>
+      </nav>
+      <div class="header-tools">
+        <button class="icon-btn" id="themeBtn" aria-label="어두운 화면으로 바꾸기">
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <!-- 첫 화면: 농장 전경 사진만 -->
-  <figure class="hero-photo">
-    <img src="images/farm-entrance.jpg" alt="청도곤충나라 표지석과 농장 건물 전경">
-  </figure>
+  <main id="top">
 
-  <main class="page">
-
-    <!-- 환영 인사 -->
-    <section class="intro center">
-      <h1 class="title-red">청도곤충나라에 오신 것을 환영합니다</h1>
-      <h3 class="caps">경북 청도 각북면 · 2016년부터</h3>
-      <h3 class="caps">곤충사육 | 곤충체험 | 교육</h3>
-      <p>굼벵이를 키워 환을 만들고, 찾아오는 아이들에게 곤충을 보여 주고, 귀농을 준비하는 분들께 열 해의 경험을 나눕니다.</p>
-      <ul class="badges" aria-label="인증과 수상">
-        <li>농촌교육농장 품질인증 <small>2021</small></li>
-        <li>교육기부 진로체험 인증기관 <small>2020</small></li>
-        <li>제3회 곤충의 날 농림축산식품부 장관상 <small>2021</small></li>
-        <li>농촌진흥청 우수 강소농 <small>2021</small></li>
-      </ul>
-    </section>
-
-    <!-- 방문 목적별 안내 -->
-    <section class="audience">
-      <h2 class="title-green center">어떤 일로 찾아오셨나요?</h2>
-      <div class="audience-grid">
-        <a class="audience-card" href="#experience">
-          <span class="audience-icon" aria-hidden="true">👨‍👩‍👧</span>
-          <strong>가족 방문</strong>
-          <span>곤충체험 알아보기 →</span>
-        </a>
-        <a class="audience-card" href="#group">
-          <span class="audience-icon" aria-hidden="true">🏫</span>
-          <strong>학교 · 기관</strong>
-          <span>단체 · 진로체험 →</span>
-        </a>
-        <a class="audience-card" href="#education">
-          <span class="audience-icon" aria-hidden="true">📚</span>
-          <strong>귀농 · 창업</strong>
-          <span>교육강의 알아보기 →</span>
-        </a>
-        <a class="audience-card" href="#shop">
-          <span class="audience-icon" aria-hidden="true">🛒</span>
-          <strong>제품 구매</strong>
-          <span>굼벵이 환 보기 →</span>
-        </a>
+    <!-- 첫 화면 -->
+    <section class="hero wrap">
+      <figure class="hero-photo reveal">
+        <img src="images/farm-entrance.jpg" alt="청도곤충나라 표지석과 농장 건물 전경">
+      </figure>
+      <div class="hero-text reveal">
+        <p class="kicker">경북 청도 각북면 · 2016년부터</p>
+        <h1><em class="c-green">사육</em>부터 <em class="c-amber">체험</em>, <em class="c-teal">교육</em>까지.</h1>
+        <p class="hero-sub">곤충과 함께하는 교육체험농장</p>
+        <p class="hero-lead">흰점박이꽃무지를 직접 기르고, 보여 주고, 가르치는 청도곤충나라입니다.</p>
+        <div class="btn-row">
+          <a class="btn btn-dark" href="#experience">체험 알아보기</a>
+          <a class="btn btn-line" href="#shop">제품 보기</a>
+        </div>
       </div>
     </section>
 
-    <hr class="rule">
+    <!-- 소개 -->
+    <section id="about" class="sec wrap">
+      <p class="eyebrow reveal"><i class="dot c-green-bg"></i>기르다 <span>·</span> 소개</p>
+      <h2 class="reveal">2016년부터, 청도에서<br>곤충을 기릅니다</h2>
+      <p class="byline reveal">대표 박근식 · 귀농닥터 (농림수산식품교육문화정보원)</p>
 
-    <!-- 대표 인사말 (인터뷰형) -->
-    <section id="story" class="block">
-      <h2 class="title-red center">대표 인사말</h2>
-
-      <div class="qa">
-        <h3 class="q">Q. 어쩌다 곤충이었어요?</h3>
+      <div class="qa reveal">
+        <h3>어쩌다 곤충이었어요?</h3>
         <p>제일 많이 듣는 질문이에요. 쉰까지는 회사에 다녔습니다. 여러 분야를 옮겨 다녔는데 돌아보면 다 사람 만나는 일이었어요. 2016년에 청도 각북면으로 내려왔고, 여기서 뭘 하지 고민하다 흰점박이꽃무지를 만났습니다. 다들 말렸어요. 벌레로 뭘 하냐고요.</p>
-        <figure class="photo-real">
+        <figure class="photo">
           <img src="images/owner-larva.jpg" alt="사육장에서 굼벵이를 두 손에 들고 있는 박근식 대표" loading="lazy">
           <figcaption>손에 있는 게 흰점박이꽃무지 애벌레, 그러니까 굼벵이입니다.</figcaption>
         </figure>
 
-        <h3 class="q">Q. 처음부터 잘 됐나요?</h3>
+        <h3>처음부터 잘 됐나요?</h3>
         <p>아니요. 그래서 배우러 다녔습니다. 2017년에 경북 농민사관학교 곤충산업과정을 최우수로 졸업했고, 그해 후계농업경영인이 됐어요. 사육사 짓고, 참나무 톱밥 발효시키고, 온도 습도 맞추고. 처음 몇 해는 배우기만 했습니다.</p>
-        <figure class="photo-real">
+        <figure class="photo">
           <img src="images/lecture.jpg" alt="강의하는 박근식 대표" loading="lazy">
           <figcaption>2019년부터는 제가 가르치는 자리에 섭니다.</figcaption>
         </figure>
 
-        <h3 class="q">Q. 지금은 무슨 일을 하세요?</h3>
+        <h3>지금은 무슨 일을 하세요?</h3>
         <p>세 가지예요. 굼벵이를 키워서 환을 만들어 팔고, 농장에 오는 아이들에게 곤충을 보여 주고, 귀농 준비하시는 분들을 가르칩니다. 2020년에 교육기부 진로체험 인증기관이 됐고, 2021년에는 농촌교육농장 품질인증을 받고 국립한국농수산대학교 현장교수로도 위촉됐어요.</p>
 
-        <h3 class="q">Q. 상도 받으셨다면서요.</h3>
+        <h3>상도 받으셨다면서요.</h3>
         <p>2021년 곤충의 날에 농림축산식품부 장관상을 받았습니다. 같은 해 농촌진흥청 우수 강소농으로도 뽑혔고요. 그런데 솔직히, 벌레를 무서워하던 아이가 손바닥에 올려놓고 웃는 순간이 더 좋습니다.</p>
 
-        <h3 class="q">Q. 마지막으로 한마디 해 주세요.</h3>
+        <h3>마지막으로 한마디 해 주세요.</h3>
         <p>농장 큰 편 아니에요. 밭 623제곱미터, 사육사 722제곱미터가 전부입니다. 대신 제가 안 먹을 건 안 만듭니다.</p>
       </div>
 
-      <div class="signature">
-        <img src="images/owner.jpg" alt="박근식 대표" loading="lazy">
-        <p><strong>박근식</strong><br>청도곤충나라 대표 · 2016년 귀농</p>
-      </div>
-    </section>
+      <blockquote class="pull reveal">
+        <p>제가 안 먹을 건 안 만듭니다.</p>
+        <footer>
+          <img src="images/owner.jpg" alt="" loading="lazy">
+          <span><strong>박근식</strong> 청도곤충나라 대표 · 2016년 귀농</span>
+        </footer>
+      </blockquote>
 
-    <hr class="rule">
+      <h3 class="list-title reveal">청도곤충나라의 약속</h3>
+      <ul class="rows reveal">
+        <li><span class="tile c-green-bg">기름</span><div><strong>직접 기릅니다</strong><p>참나무 톱밥을 발효시켜 먹이고, 사육사의 온도와 습도를 맞춰 흰점박이꽃무지를 기릅니다.</p></div></li>
+        <li><span class="tile c-amber-bg">체험</span><div><strong>농장을 엽니다</strong><p>곤충이 자라는 현장을 아이들과 가족, 학교와 기관에 보여 드립니다.</p></div></li>
+        <li><span class="tile c-teal-bg">교육</span><div><strong>경험을 나눕니다</strong><p>2019년부터 귀농·곤충사육 교육을 해 왔고, 지금은 청도 인섹트 아카데미를 운영합니다.</p></div></li>
+        <li><span class="tile c-brown-bg">제조</span><div><strong>직접 만듭니다</strong><p>직접 키운 굼벵이로 환을 만듭니다. 생산물배상책임보험에 가입되어 있습니다.</p></div></li>
+      </ul>
 
-    <!-- 농장주 프로필 · 연혁 -->
-    <section id="profile" class="block">
-      <h2 class="title-green center">농장주 프로필</h2>
-      <div class="profile-card">
-        <div class="profile-head">
-          <img src="images/owner.jpg" alt="박근식 대표" loading="lazy">
-          <div>
-            <p class="profile-name">박근식 <span>청도곤충나라 대표</span></p>
-            <p class="profile-tag">공부하는 농부 · 2016년 청도 귀농</p>
-          </div>
-        </div>
-        <ul class="profile-list">
-          <li>현) 청도 인섹트 아카데미 원장 (2026~)</li>
-          <li>귀농닥터 (농림수산식품교육문화정보원)</li>
-          <li>전) 청도 교육농장 협의회 회장 (2022~2024)</li>
-          <li>전) 국립한국농수산대학교 현장교수</li>
-          <li>전) NCS 곤충사육 강사</li>
-          <li>경북대학교 경상대학 회계학과 졸업</li>
-        </ul>
-      </div>
-
-      <h2 class="title-red center">연혁</h2>
-      <ol class="timeline">
-        <li><span class="year">2016</span><div>청도군 각북면 귀농 · 곤충사육업 신고 · 청도곤충나라 개업</div></li>
-        <li><span class="year">2017</span><div>경북 농민사관학교 곤충산업과정 최우수 졸업 · 후계농업경영인 선정</div></li>
-        <li><span class="year">2018</span><div>경북 농민사관학교 6차산업 과정 수료 · 청도군 강소농 과정 수료 · HACCP 팀장교육 수료</div></li>
-        <li><span class="year">2019</span><div>NCS 곤충사육 강사 · 농정원 귀농닥터 · 대구·청도 농업기술센터 귀농·강소농 강의 · 교육농장 인증 시범사업</div></li>
-        <li><span class="year">2020</span><div>교육기부 진로체험 인증기관 · 경북 농민사관학교 유용곤충·2030청년농부 과정 강의</div></li>
-        <li><span class="year">2021</span><div>제3회 곤충의 날 농림축산식품부 장관상 · 농촌진흥청 우수 강소농 · 농촌교육농장 품질인증 · 국립한국농수산대학교 현장교수·현장실습교육장 · 대산농촌재단 농업실용연구과제 선정</div></li>
-        <li><span class="year">2022</span><div>청도 교육농장 협의회 회장 (~2024) · (사)경상북도곤충산업협회 부회장</div></li>
-        <li><span class="year">2025</span><div>초·중·고 진로체험 교육</div></li>
-        <li><span class="year">2026</span><div>청도 인섹트 아카데미 원장 · 제1기 곤충사육창업과정(14회차) · 초등학교 늘봄학교 「곤충이야기」 20차시</div></li>
-      </ol>
-
-      <h3 class="center sub-strong">인허가 · 보험</h3>
-      <ul class="chips">
-        <li>곤충사육업 신고</li>
-        <li>즉석판매제조가공업</li>
-        <li>통신판매업</li>
-        <li>농업경영체 등록</li>
-        <li>생산물배상책임보험</li>
-        <li>체험사고 보상보험</li>
+      <h3 class="list-title reveal">인증과 수상</h3>
+      <ul class="rows rows-compact reveal">
+        <li><span class="yr">2021</span><div><strong>농촌교육농장 품질인증</strong></div></li>
+        <li><span class="yr">2021</span><div><strong>제3회 곤충의 날 농림축산식품부 장관상</strong></div></li>
+        <li><span class="yr">2021</span><div><strong>농촌진흥청 우수 강소농</strong></div></li>
+        <li><span class="yr">2020</span><div><strong>교육기부 진로체험 인증기관</strong></div></li>
       </ul>
     </section>
 
-    <hr class="rule">
+    <!-- 농장주 프로필 · 연혁 -->
+    <section id="profile" class="sec sec-tint">
+      <div class="wrap">
+        <p class="eyebrow reveal"><i class="dot c-green-bg"></i>기르다 <span>·</span> 농장주</p>
+        <h2 class="reveal">공부하는 농부,<br>박근식입니다</h2>
+        <div class="profile reveal">
+          <img src="images/owner.jpg" alt="박근식 대표" loading="lazy">
+          <ul>
+            <li>현) 청도 인섹트 아카데미 원장 (2026~)</li>
+            <li>귀농닥터 (농림수산식품교육문화정보원)</li>
+            <li>전) 청도 교육농장 협의회 회장 (2022~2024)</li>
+            <li>전) 국립한국농수산대학교 현장교수</li>
+            <li>전) NCS 곤충사육 강사</li>
+            <li>경북대학교 경상대학 회계학과 졸업</li>
+          </ul>
+        </div>
+
+        <h3 class="list-title reveal">연혁</h3>
+        <ol class="rows rows-compact history reveal">
+          <li><span class="yr">2026</span><div>청도 인섹트 아카데미 원장 · 제1기 곤충사육창업과정(14회차) · 초등학교 늘봄학교 「곤충이야기」 20차시</div></li>
+          <li><span class="yr">2025</span><div>초·중·고 진로체험 교육</div></li>
+          <li><span class="yr">2022</span><div>청도 교육농장 협의회 회장 (~2024) · (사)경상북도곤충산업협회 부회장</div></li>
+          <li><span class="yr">2021</span><div>제3회 곤충의 날 농림축산식품부 장관상 · 농촌진흥청 우수 강소농 · 농촌교육농장 품질인증 · 국립한국농수산대학교 현장교수·현장실습교육장 · 대산농촌재단 농업실용연구과제 선정</div></li>
+          <li><span class="yr">2020</span><div>교육기부 진로체험 인증기관 · 경북 농민사관학교 유용곤충·2030청년농부 과정 강의</div></li>
+          <li><span class="yr">2019</span><div>NCS 곤충사육 강사 · 농정원 귀농닥터 · 대구·청도 농업기술센터 귀농·강소농 강의 · 교육농장 인증 시범사업</div></li>
+          <li><span class="yr">2018</span><div>경북 농민사관학교 6차산업 과정 수료 · 청도군 강소농 과정 수료 · HACCP 팀장교육 수료</div></li>
+          <li><span class="yr">2017</span><div>경북 농민사관학교 곤충산업과정 최우수 졸업 · 후계농업경영인 선정</div></li>
+          <li><span class="yr">2016</span><div>청도군 각북면 귀농 · 곤충사육업 신고 · 청도곤충나라 개업</div></li>
+        </ol>
+
+        <h3 class="list-title reveal">인허가 · 보험</h3>
+        <ul class="chips reveal">
+          <li>곤충사육업 신고</li>
+          <li>즉석판매제조가공업</li>
+          <li>통신판매업</li>
+          <li>농업경영체 등록</li>
+          <li>생산물배상책임보험</li>
+          <li>체험사고 보상보험</li>
+        </ul>
+      </div>
+    </section>
 
     <!-- 곤충사육 -->
-    <section id="farming" class="block">
-      <h2 class="title-red center">곤충사육</h2>
-      <blockquote class="note">
-        <strong>직접 기릅니다:</strong> 흰점박이꽃무지 애벌레(굼벵이)를 농장 사육사에서 직접 키웁니다. 키운 굼벵이는 체험과 교육, 환의 원료가 됩니다.
-      </blockquote>
+    <section id="farming" class="sec wrap">
+      <p class="eyebrow reveal"><i class="dot c-green-bg"></i>기르다 <span>·</span> 곤충사육</p>
+      <h2 class="reveal">흰점박이꽃무지를<br>직접 기릅니다</h2>
+      <p class="lead reveal">흰점박이꽃무지 애벌레(굼벵이)를 농장 사육사에서 직접 키웁니다. 키운 굼벵이는 체험과 교육, 환의 원료가 됩니다.</p>
 
-      <div class="photo-pair">
-        <figure class="photo-real"><img src="images/rearing-racks.jpg" alt="굼벵이 사육 선반" loading="lazy"></figure>
-        <figure class="photo-real"><img src="images/rearing-shelves.jpg" alt="사육 상자가 놓인 사육실 선반" loading="lazy"></figure>
-      </div>
-      <h2 class="title-green">이렇게 기릅니다</h2>
-      <div class="practice-grid">
-        <article class="practice">
-          <h3>먹이</h3>
-          <p>참나무 톱밥을 발효시켜 먹입니다.</p>
-        </article>
-        <article class="practice">
-          <h3>환경</h3>
-          <p>사육사 안의 온도와 습도를 맞춰 기릅니다.</p>
-        </article>
-        <article class="practice">
-          <h3>규모</h3>
-          <p>곤충사육사 722㎡ · 밭 623㎡</p>
-        </article>
-      </div>
+      <dl class="info reveal">
+        <div><dt>먹이</dt><dd>참나무 톱밥을 발효시켜 먹입니다</dd></div>
+        <div><dt>환경</dt><dd>사육사 안의 온도와 습도를 맞춰 기릅니다</dd></div>
+        <div><dt>규모</dt><dd>곤충사육사 722㎡ · 밭 623㎡</dd></div>
+      </dl>
 
-      <h2 class="title-green">곤충의 한살이</h2>
-      <div class="photo-trio">
-        <figure class="photo-real"><img src="images/larva.jpg" alt="애벌레" loading="lazy"><figcaption>애벌레</figcaption></figure>
-        <figure class="photo-real"><img src="images/pupa.jpg" alt="번데기" loading="lazy"><figcaption>번데기</figcaption></figure>
-        <figure class="photo-real"><img src="images/specimens.jpg" alt="어른벌레 표본" loading="lazy"><figcaption>어른벌레 (표본)</figcaption></figure>
+      <h3 class="list-title reveal">농장을 둘러보세요</h3>
+      <div class="carousel reveal" data-carousel>
+        <div class="track">
+          <figure><img src="images/farm-exterior.jpg" alt="청도곤충나라 농장" loading="lazy"><figcaption>청도 각북면, 청도곤충나라</figcaption></figure>
+          <figure><img src="images/rearing-racks.jpg" alt="굼벵이 사육 선반" loading="lazy"><figcaption>굼벵이 사육 선반</figcaption></figure>
+          <figure><img src="images/rearing-shelves.jpg" alt="사육 상자가 놓인 사육실 선반" loading="lazy"><figcaption>사육 상자가 놓인 사육실</figcaption></figure>
+          <figure><img src="images/larvae.jpg" alt="굼벵이" loading="lazy"><figcaption>사육 중인 굼벵이</figcaption></figure>
+          <figure><img src="images/larva.jpg" alt="애벌레" loading="lazy"><figcaption>한살이 ① 애벌레</figcaption></figure>
+          <figure><img src="images/pupa.jpg" alt="번데기" loading="lazy"><figcaption>한살이 ② 번데기</figcaption></figure>
+          <figure><img src="images/specimens.jpg" alt="어른벌레 표본" loading="lazy"><figcaption>한살이 ③ 어른벌레 (표본)</figcaption></figure>
+          <figure><img src="images/exp-room.jpg" alt="농장 체험장 내부" loading="lazy"><figcaption>농장 안 체험장</figcaption></figure>
+        </div>
+        <button class="car-btn prev" aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="car-btn next" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </section>
-
-    <hr class="rule">
 
     <!-- 곤충체험 -->
-    <section id="experience" class="block">
-      <h2 class="title-green center">곤충체험</h2>
-      <h3 class="center sub-strong">방문 전 전화로 일정을 확인해 주세요</h3>
-      <p>사육 현장에서 곤충을 직접 보고 만지며 배웁니다. 농장 안 체험장에서 관찰, 표본 만들기, 만들기 활동을 합니다.</p>
+    <section id="experience" class="sec sec-tint">
+      <div class="wrap">
+        <p class="eyebrow reveal"><i class="dot c-amber-bg"></i>체험하다 <span>·</span> 곤충체험</p>
+        <h2 class="reveal">곤충을 직접<br>보고 만져 보세요</h2>
+        <figure class="photo big reveal">
+          <img src="images/exp-room.jpg" alt="농장 체험장 내부" loading="lazy">
+        </figure>
+        <p class="lead reveal">사육 현장에서 곤충을 직접 보고 만지며 배웁니다. 농장 안 체험장에서 관찰, 표본 만들기, 만들기 활동을 합니다.</p>
 
-      <figure class="photo-real">
-        <img src="images/exp-room.jpg" alt="농장 체험장 내부" loading="lazy">
-        <figcaption>농장 안 체험장</figcaption>
-      </figure>
+        <div class="cards reveal">
+          <article class="card">
+            <img class="fit" src="images/exp-touch.jpg" alt="사슴벌레를 손으로 만져 보는 모습" loading="lazy">
+            <h3><i class="bar c-amber-bg"></i>곤충 관찰 · 만지기</h3>
+            <p>사육 중인 곤충을 가까이서 보고 손에 올려 봅니다.</p>
+          </article>
+          <article class="card">
+            <img src="images/exp-specimen.jpg" alt="곤충표본을 만드는 손" loading="lazy">
+            <h3><i class="bar c-amber-bg"></i>곤충표본 만들기</h3>
+            <p>핀으로 다리와 날개를 고정해 나만의 표본을 만듭니다.</p>
+          </article>
+          <article class="card">
+            <img src="images/exp-craft.jpg" alt="곤충 모양 만들기 작품" loading="lazy">
+            <h3><i class="bar c-amber-bg"></i>곤충 만들기</h3>
+            <p>나무 키트로 곤충 모양 작품을 만들어 갑니다.</p>
+          </article>
+        </div>
 
-      <div class="program-grid">
-        <article class="program">
-          <img src="images/exp-touch.jpg" alt="사슴벌레를 손으로 만져 보는 모습" loading="lazy">
-          <h3>곤충 관찰 · 만지기</h3>
-          <p>사육 중인 곤충을 가까이서 보고 손에 올려 봅니다.</p>
-        </article>
-        <article class="program">
-          <img src="images/exp-specimen.jpg" alt="곤충표본을 만드는 손" loading="lazy">
-          <h3>곤충표본 만들기</h3>
-          <p>핀으로 다리와 날개를 고정해 나만의 표본을 만듭니다.</p>
-        </article>
-        <article class="program">
-          <img src="images/exp-craft.jpg" alt="곤충 모양 만들기 작품" loading="lazy">
-          <h3>곤충 만들기</h3>
-          <p>나무 키트로 곤충 모양 작품을 만들어 갑니다.</p>
-        </article>
-      </div>
+        <h3 class="list-title reveal">체험은 이렇게 진행됩니다</h3>
+        <ol class="steps reveal">
+          <li><span>1</span><div><strong>전화 문의</strong><p>원하는 날짜와 인원을 알려 주세요.</p></div></li>
+          <li><span>2</span><div><strong>일정 확정</strong><p>가능한 일정과 프로그램을 안내해 드립니다.</p></div></li>
+          <li><span>3</span><div><strong>방문 · 체험</strong><p>약속한 날 농장에서 체험합니다.</p></div></li>
+        </ol>
 
-      <h2 class="title-green center">체험은 이렇게 진행됩니다</h2>
-      <ol class="steps">
-        <li><span class="step-no">1</span><strong>전화 문의</strong><span>원하는 날짜와 인원을 알려 주세요.</span></li>
-        <li><span class="step-no">2</span><strong>일정 확정</strong><span>가능한 일정과 프로그램을 안내해 드립니다.</span></li>
-        <li><span class="step-no">3</span><strong>방문 · 체험</strong><span>약속한 날 농장에서 체험합니다.</span></li>
-      </ol>
-      <div class="center"><a href="tel:010-9380-0007" class="btn">010-9380-0007 전화하기</a></div>
-    </section>
+        <dl class="info reveal">
+          <div><dt>대상</dt><dd>개인 · 가족 · 단체 (어린이집 · 유치원 · 학교 · 기관)</dd></div>
+          <div><dt>소요 시간</dt><dd>전화 문의</dd></div>
+          <div><dt>체험비</dt><dd>전화 문의</dd></div>
+          <div><dt>예약</dt><dd>전화 예약 (방문 전 일정 확인)</dd></div>
+          <div><dt>보험</dt><dd>체험사고 보상보험 가입</dd></div>
+        </dl>
+        <a class="btn btn-dark btn-call reveal" href="tel:010-9380-0007">전화로 예약하기 <span>010-9380-0007</span></a>
 
-    <hr class="rule">
-
-    <!-- 단체체험 -->
-    <section id="group" class="block">
-      <h2 class="title-red center">학교 · 기관 단체체험</h2>
-      <p>교육기부 진로체험 인증기관이자 농촌교육농장 품질인증 농장입니다. 어린이집·유치원·학교·기관 단체의 체험과 진로체험을 받습니다.</p>
-      <figure class="photo-real">
-        <img src="images/group.jpg" alt="청도곤충나라 농장 앞 단체체험 기념사진 (얼굴 흐림 처리)" loading="lazy">
-        <figcaption>농장 앞 단체체험 기념사진</figcaption>
-      </figure>
-      <div class="center"><a href="tel:010-9380-0007" class="btn">단체체험 문의</a></div>
-    </section>
-
-    <hr class="rule">
-
-    <!-- 교육강의 -->
-    <section id="education" class="block">
-      <h2 class="title-green center">교육강의</h2>
-      <p>2019년부터 곤충사육과 귀농 교육을 해 왔습니다. 지금은 청도 인섹트 아카데미에서 교육과정을 운영합니다.</p>
-      <div class="more-grid">
-        <article class="more-card">
-          <h3>곤충사육창업과정</h3>
-          <p>청도 인섹트 아카데미 · 14회차</p>
-        </article>
-        <article class="more-card">
-          <h3>귀농 · 강소농 강의</h3>
-          <p>농업기술센터 · 농민사관학교 출강</p>
-        </article>
-        <article class="more-card">
-          <h3>학교 진로체험 · 늘봄</h3>
-          <p>초·중·고 진로체험 특강 · 늘봄학교 곤충 수업</p>
-        </article>
-      </div>
-      <div class="center"><a href="tel:010-9380-0007" class="btn">강의 의뢰</a></div>
-    </section>
-
-    <hr class="rule">
-
-    <!-- 제품 -->
-    <section id="shop" class="block">
-      <h2 class="title-red center">제품</h2>
-      <div class="product">
-        <img src="images/product-poster.jpg" alt="즐겨찾굼 하루 단백환 — 청도반시를 먹여 키우고 허브 절식으로 섭취를 편하게 한 단백환 상자와 스틱" loading="lazy">
-        <div>
-          <h3>즐겨찾굼 하루 단백환</h3>
-          <p>농장에서 직접 키운 흰점박이꽃무지 애벌레로 만든 환입니다.</p>
-          <p class="quote">“제가 안 먹을 건 안 만듭니다.”</p>
+        <!-- 단체체험 -->
+        <div id="group" class="group reveal">
+          <h3 class="list-title">학교 · 기관 단체체험</h3>
+          <p>교육기부 진로체험 인증기관이자 농촌교육농장 품질인증 농장입니다. 어린이집·유치원·학교·기관 단체의 체험과 진로체험을 받습니다.</p>
+          <figure class="photo">
+            <img src="images/group.jpg" alt="청도곤충나라 농장 앞 단체체험 기념사진 (얼굴 흐림 처리)" loading="lazy">
+            <figcaption>농장 앞 단체체험 기념사진</figcaption>
+          </figure>
+          <a class="btn btn-line" href="tel:010-9380-0007">단체체험 문의</a>
         </div>
       </div>
-      <div class="buy-grid">
-        <a class="buy-card" href="https://smartstore.naver.com/gspark" target="_blank" rel="noopener" data-link="smartstore">
-          <strong>온라인 구매</strong>
-          <span>네이버 스마트스토어</span>
-          <em>바로가기 →</em>
-        </a>
-        <a class="buy-card" href="tel:010-9380-0007">
-          <strong>전화 주문 · 상담</strong>
-          <span>010-9380-0007</span>
-          <em>전화하기 →</em>
-        </a>
-      </div>
     </section>
 
-    <hr class="rule">
-
-    <!-- 농장 소식 -->
-    <section id="news" class="block">
-      <h2 class="title-green center">농장 소식</h2>
-      <p class="center">사육장의 하루, 체험 현장, 새 제품 소식을 SNS와 블로그에서 전합니다.</p>
-      <div class="news-grid">
-        <img src="images/larvae.jpg" alt="굼벵이" loading="lazy">
-        <img src="images/specimens.jpg" alt="곤충표본" loading="lazy">
-        <img src="images/exp-craft.jpg" alt="체험 작품" loading="lazy">
-      </div>
-      <div class="sns-row">
-        <a class="sns sns-insta" href="https://www.instagram.com/cheongdo_gonchung/" target="_blank" rel="noopener" data-link="instagram">인스타그램</a>
-        <a class="sns sns-fb" href="https://www.facebook.com/gunsikfc" target="_blank" rel="noopener" data-link="facebook">페이스북</a>
-        <a class="sns sns-blog" href="https://blog.naver.com/gunsikfc" target="_blank" rel="noopener" data-link="blog">네이버 블로그</a>
-      </div>
+    <!-- 교육강의 -->
+    <section id="education" class="sec wrap">
+      <p class="eyebrow reveal"><i class="dot c-teal-bg"></i>가르치다 <span>·</span> 교육강의</p>
+      <h2 class="reveal">2019년부터<br>곤충을 가르칩니다</h2>
+      <p class="lead reveal">곤충사육과 귀농 교육을 해 왔습니다. 지금은 청도 인섹트 아카데미에서 교육과정을 운영합니다.</p>
+      <ul class="rows reveal">
+        <li><span class="tile c-teal-bg">창업</span><div><strong>곤충사육창업과정</strong><p>청도 인섹트 아카데미 · 14회차</p></div></li>
+        <li><span class="tile c-teal-bg">귀농</span><div><strong>귀농 · 강소농 강의</strong><p>농업기술센터 · 농민사관학교 출강</p></div></li>
+        <li><span class="tile c-teal-bg">학교</span><div><strong>학교 진로체험 · 늘봄</strong><p>초·중·고 진로체험 특강 · 늘봄학교 곤충 수업</p></div></li>
+      </ul>
+      <a class="btn btn-dark reveal" href="tel:010-9380-0007">강의 의뢰하기</a>
     </section>
 
-    <hr class="rule">
+    <!-- 제품 -->
+    <section id="shop" class="sec sec-tint">
+      <div class="wrap">
+        <p class="eyebrow reveal"><i class="dot c-brown-bg"></i>만들다 <span>·</span> 제품</p>
+        <h2 class="reveal">직접 키운 굼벵이로<br>정성껏 만듭니다</h2>
+        <a class="btn btn-dark reveal" href="https://smartstore.naver.com/gspark" target="_blank" rel="noopener">스마트스토어에서 구매 <span aria-hidden="true">↗</span></a>
+        <div class="product reveal">
+          <img src="images/product-poster.jpg" alt="즐겨찾굼 하루 단백환 — 청도반시를 먹여 키우고 허브 절식으로 섭취를 편하게 한 단백환 상자와 스틱" loading="lazy">
+          <div>
+            <h3><i class="bar c-brown-bg"></i>즐겨찾굼 하루 단백환</h3>
+            <p>농장에서 직접 키운 흰점박이꽃무지 애벌레로 만든 환입니다.</p>
+            <p class="quote">“제가 안 먹을 건 안 만듭니다.”</p>
+            <div class="btn-row">
+              <a class="btn btn-line" href="tel:010-9380-0007">전화 주문 · 상담</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 자주 묻는 질문 -->
-    <section id="faq" class="block">
-      <h2 class="title-red center">자주 묻는 질문</h2>
-      <details class="faq">
-        <summary>체험은 어떻게 예약하나요?</summary>
-        <p><a href="tel:010-9380-0007">010-9380-0007</a>로 전화해 원하는 날짜와 인원을 알려 주세요. 가능한 일정을 안내해 드립니다.</p>
-      </details>
-      <details class="faq">
-        <summary>단체로 방문할 수 있나요?</summary>
-        <p>어린이집, 유치원, 학교, 기관 단체의 체험과 진로체험을 받습니다. 인원과 날짜를 먼저 알려 주세요.</p>
-      </details>
-      <details class="faq">
-        <summary>체험 시간과 비용은 어떻게 되나요?</summary>
-        <p>프로그램마다 다르니 전화로 문의해 주세요.</p>
-      </details>
-      <details class="faq">
-        <summary>체험 중 다치면 어떻게 하나요?</summary>
-        <p>체험사고 보상보험에 가입되어 있습니다.</p>
-      </details>
-      <details class="faq">
-        <summary>제품은 어디서 살 수 있나요?</summary>
-        <p>네이버 스마트스토어에서 구매하시거나 전화로 주문하실 수 있습니다. 위 <a href="#shop">제품</a>을 확인해 주세요.</p>
-      </details>
+    <section id="faq" class="sec wrap">
+      <h2 class="reveal">자주 묻는 질문</h2>
+      <div class="faq reveal">
+        <details>
+          <summary>체험은 어떻게 예약하나요?</summary>
+          <p><a href="tel:010-9380-0007">010-9380-0007</a>로 전화해 원하는 날짜와 인원을 알려 주세요. 가능한 일정을 안내해 드립니다.</p>
+        </details>
+        <details>
+          <summary>단체로 방문할 수 있나요?</summary>
+          <p>어린이집, 유치원, 학교, 기관 단체의 체험과 진로체험을 받습니다. 인원과 날짜를 먼저 알려 주세요.</p>
+        </details>
+        <details>
+          <summary>체험 시간과 비용은 어떻게 되나요?</summary>
+          <p>프로그램마다 다르니 전화로 문의해 주세요.</p>
+        </details>
+        <details>
+          <summary>체험 중 다치면 어떻게 하나요?</summary>
+          <p>체험사고 보상보험에 가입되어 있습니다.</p>
+        </details>
+        <details>
+          <summary>제품은 어디서 살 수 있나요?</summary>
+          <p>네이버 스마트스토어에서 구매하시거나 전화로 주문하실 수 있습니다. 위 <a href="#shop">제품</a>을 확인해 주세요.</p>
+        </details>
+      </div>
     </section>
 
-    <hr class="rule">
-
     <!-- 오시는 길 -->
-    <section id="contact" class="contact center">
-      <h2 class="title-red">문의 · 오시는 길</h2>
-      <div class="contact-grid">
-        <a class="contact-item" href="tel:010-9380-0007"><strong>전화</strong><span>010-9380-0007</span></a>
-        <a class="contact-item" href="mailto:gunsikfc@naver.com"><strong>이메일</strong><span>gunsikfc@naver.com</span></a>
-        <div class="contact-item"><strong>팩스</strong><span>0504-154-0007</span></div>
-      </div>
-      <a class="place-card" href="https://map.naver.com/p/entry/place/38562942" target="_blank" rel="noopener" data-link="smartplace">
-        <strong>네이버 스마트플레이스</strong>
-        <span>네이버 지도에서 농장 위치와 길찾기를 확인하세요</span>
-        <em>바로가기 →</em>
-      </a>
-      <p class="address"><strong>주소</strong> 경북 청도군 각북면 낙산길 294 (우 38302)</p>
-      <div class="map-wrap">
-        <iframe title="청도곤충나라 위치 지도" src="https://maps.google.com/maps?q=%EA%B2%BD%EB%B6%81%20%EC%B2%AD%EB%8F%84%EA%B5%B0%20%EA%B0%81%EB%B6%81%EB%A9%B4%20%EB%82%99%EC%82%B0%EA%B8%B8%20294&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-      <div class="map-buttons">
-        <a class="btn" href="https://map.naver.com/p/entry/place/38562942" target="_blank" rel="noopener" data-link="smartplace">네이버 지도 · 플레이스</a>
-        <a class="btn" href="https://map.kakao.com/?q=%EA%B2%BD%EB%B6%81%20%EC%B2%AD%EB%8F%84%EA%B5%B0%20%EA%B0%81%EB%B6%81%EB%A9%B4%20%EB%82%99%EC%82%B0%EA%B8%B8%20294" target="_blank" rel="noopener">카카오맵</a>
+    <section id="contact" class="sec sec-tint">
+      <div class="wrap">
+        <p class="eyebrow reveal"><i class="dot c-amber-bg"></i>체험하다 <span>·</span> 오시는 길</p>
+        <h2 class="reveal">청도 각북면으로<br>놀러 오세요</h2>
+
+        <div class="contact reveal">
+          <div class="c-item">
+            <span class="c-label">주소</span>
+            <p class="c-value">경상북도 청도군 각북면 낙산길 294 <small>(우 38302)</small></p>
+            <p class="c-links">
+              <a href="https://map.naver.com/p/entry/place/38562942" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>
+              <a href="https://map.kakao.com/?q=%EA%B2%BD%EB%B6%81%20%EC%B2%AD%EB%8F%84%EA%B5%B0%20%EA%B0%81%EB%B6%81%EB%A9%B4%20%EB%82%99%EC%82%B0%EA%B8%B8%20294" target="_blank" rel="noopener">카카오맵 ↗</a>
+            </p>
+          </div>
+          <div class="c-item"><span class="c-label">전화</span><a class="c-value" href="tel:010-9380-0007">010-9380-0007</a></div>
+          <div class="c-item"><span class="c-label">이메일</span><a class="c-value" href="mailto:gunsikfc@naver.com">gunsikfc@naver.com</a></div>
+          <div class="c-item"><span class="c-label">팩스</span><p class="c-value">0504-154-0007</p></div>
+
+          <ul class="link-rows">
+            <li><a href="https://smartstore.naver.com/gspark" target="_blank" rel="noopener"><strong>스마트스토어</strong><span>smartstore.naver.com/gspark ↗</span></a></li>
+            <li><a href="https://map.naver.com/p/entry/place/38562942" target="_blank" rel="noopener"><strong>스마트플레이스</strong><span>네이버 지도 · 플레이스 ↗</span></a></li>
+            <li><a href="https://www.instagram.com/cheongdo_gonchung/" target="_blank" rel="noopener"><strong>인스타그램</strong><span>@cheongdo_gonchung ↗</span></a></li>
+            <li><a href="https://www.facebook.com/gunsikfc" target="_blank" rel="noopener"><strong>페이스북</strong><span>facebook.com/gunsikfc ↗</span></a></li>
+            <li><a href="https://blog.naver.com/gunsikfc" target="_blank" rel="noopener"><strong>블로그</strong><span>blog.naver.com/gunsikfc ↗</span></a></li>
+          </ul>
+        </div>
+
+        <div class="map reveal">
+          <iframe title="청도곤충나라 위치 지도" src="https://maps.google.com/maps?q=%EA%B2%BD%EB%B6%81%20%EC%B2%AD%EB%8F%84%EA%B5%B0%20%EA%B0%81%EB%B6%81%EB%A9%B4%20%EB%82%99%EC%82%B0%EA%B8%B8%20294&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <figure class="photo arrive reveal">
+          <img src="images/farm-entrance.jpg" alt="청도곤충나라 표지석" loading="lazy">
+          <figcaption>이 표지석이 보이면 도착입니다</figcaption>
+        </figure>
       </div>
     </section>
 
   </main>
 
-  <!-- 하단 빨간 띠 -->
   <footer class="footer">
-    <p class="footer-name">청도곤충나라</p>
-    <p>교육체험농장 · 곤충사육 · 곤충체험 · 교육강의 · 식품제조판매</p>
-    <p>대표 박근식 · 경북 청도군 각북면 낙산길 294 · <a href="tel:010-9380-0007">010-9380-0007</a></p>
-    <p class="footer-links">
-      <a href="https://www.instagram.com/cheongdo_gonchung/" target="_blank" rel="noopener" data-link="instagram">인스타그램</a>
-      <a href="https://www.facebook.com/gunsikfc" target="_blank" rel="noopener" data-link="facebook">페이스북</a>
-      <a href="https://smartstore.naver.com/gspark" target="_blank" rel="noopener" data-link="smartstore">스마트스토어</a>
-      <a href="https://blog.naver.com/gunsikfc" target="_blank" rel="noopener" data-link="blog">네이버 블로그</a>
-      <a href="https://map.naver.com/p/entry/place/38562942" target="_blank" rel="noopener" data-link="smartplace">스마트플레이스</a>
-    </p>
-    <p class="copy">&copy; <span id="year"></span> 청도곤충나라</p>
+    <div class="wrap">
+      <p class="f-brand"><img src="images/logo.png" alt=""> 청도곤충나라</p>
+      <p>교육체험농장 · 곤충사육 · 곤충체험 · 교육강의 · 식품제조판매</p>
+      <p>대표 박근식 · 경북 청도군 각북면 낙산길 294 · <a href="tel:010-9380-0007">010-9380-0007</a></p>
+      <p class="copy">&copy; <span id="year"></span> 청도곤충나라</p>
+    </div>
   </footer>
 
-  <!-- 휴대폰 하단 고정 버튼 -->
-  <div class="mobile-cta">
-    <a href="tel:010-9380-0007">📞 전화 예약</a>
-    <a href="#contact">📍 오시는 길</a>
+  <!-- 하단 고정 버튼 -->
+  <div class="dock">
+    <a class="dock-call" href="tel:010-9380-0007">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      전화하기
+    </a>
+    <a class="dock-buy" href="https://smartstore.naver.com/gspark" target="_blank" rel="noopener">구매하기</a>
   </div>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    const toggle = document.querySelector('.menu-toggle');
-    const menu = document.querySelector('.menu');
-    toggle.addEventListener('click', () => {
-      const open = menu.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open);
+
+    // 화면 모드 전환
+    const root = document.documentElement, themeBtn = document.getElementById('themeBtn');
+    const setLabel = () => themeBtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? '밝은 화면으로 바꾸기' : '어두운 화면으로 바꾸기');
+    setLabel();
+    themeBtn.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', root.dataset.theme); setLabel();
     });
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      menu.classList.remove('open');
-      toggle.setAttribute('aria-expanded', false);
+
+    // 메뉴 열고 닫기
+    const nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false);
     }));
+
+    // 스크롤하면 부드럽게 나타나기
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // 사진 넘기기
+    document.querySelectorAll('[data-carousel]').forEach(c => {
+      const track = c.querySelector('.track');
+      const step = () => track.querySelector('figure').getBoundingClientRect().width + 12;
+      c.querySelector('.prev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+      c.querySelector('.next').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    });
   </script>
 </body>
 </html>
