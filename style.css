@@ -217,6 +217,11 @@ ul, ol { list-style: none; }
 .track img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
 .track figcaption { font-size: .9rem; color: var(--muted); margin-top: 8px; }
 @media (min-width: 760px) { .track figure { flex-basis: calc(50% - 6px); } }
+/* 체험 사진첩: 세로 사진이 잘리지 않도록 세로형 칸 */
+.gallery .track figure { flex-basis: 72%; }
+.gallery .track img { aspect-ratio: 3 / 4; }
+.gallery .track img.contain { object-fit: contain; background: var(--card); }
+@media (min-width: 760px) { .gallery .track figure { flex-basis: calc(33.333% - 8px); } }
 .car-btn {
   position: absolute; top: calc(50% - 34px); width: 42px; height: 42px; border-radius: 50%;
   border: 0; background: rgba(20,20,18,.55); color: #fff; cursor: pointer;
