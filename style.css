@@ -414,7 +414,7 @@ p { color: var(--ink); margin-bottom: 16px; }
 
 /* 제품 */
 .product { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; margin-bottom: 22px; }
-.product img { width: 100%; max-width: 360px; margin: 0 auto; display: block; background: #fff; }
+.product img { width: 100%; max-width: 460px; margin: 0 auto; display: block; background: #fff; }
 .product h3 { font-family: var(--serif); font-size: 1.5rem; color: var(--green); margin-bottom: 8px; }
 .product .quote { font-family: var(--serif); color: var(--red); font-size: 1.15rem; }
 @media (min-width: 700px) { .product { grid-template-columns: 1fr 1.2fr; } }
